@@ -1,0 +1,5 @@
+# Source and local change
+
+Source: `falcon-rs` 0.3.1, MIT license, <https://github.com/lattice-safe/falcon-rs/tree/v0.3.1>. Among `src/` files, only `src/sign.rs` differs from the published crate source. The vendored package omits upstream examples, integration tests, and ancillary files; its `Cargo.toml` is the compact upstream manifest adapted to those omissions, and its `Cargo.lock` was regenerated locally.
+
+The local extension `pre_sample_once` accepts an externally computed Falcon hash-to-point target and returns both signed polynomials as `i64` after **one** ffSampling draw. It bypasses the ordinary Falcon two-polynomial norm filter; `reference::falcon_sign` performs the I-D's three-polynomial norm and encoding checks, restarting with fresh salt and contributions on failure. This path uses the I-D Table 1 decimal values `sigma = 165.736617183` and `sigma_min = 1.277833697`; the existing `sign_dyn` path retains the crate's original constants and norm filter. This extension is for FalconRS research and has not been audited for constant-time behavior.
